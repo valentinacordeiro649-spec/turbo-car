@@ -114,11 +114,31 @@ footer{
             <div class="col-md-6">
                 <label class="form-label">Escolha o veículo</label>
 
-                <select class="form-select" id="carro">
-                    <option>Honda Civic Touring 2020 - R$ 89.900</option>
-                    <option>Toyota Corolla XEI 2021 - R$ 98.900</option>
-                    <option>HB20 Comfort 2022 - R$ 67.900</option>
-                </select>
+               
+<select class="form-select" id="carro">
+    <option value="89900">Honda Civic Touring 2020 - R$ 89.900</option>
+    <option value="98900">Toyota Corolla XEI 2021 - R$ 98.900</option>
+    <option value="67900">Hyundai HB20 Comfort 2022 - R$ 67.900</option>
+    <option value="69900">Chevrolet Onix LT 2022 - R$ 69.900</option>
+    <option value="82900">Volkswagen Polo Highline 2021 - R$ 82.900</option>
+    <option value="64900">Fiat Argo Drive 2022 - R$ 64.900</option>
+    <option value="94900">Jeep Renegade Longitude 2021 - R$ 94.900</option>
+    <option value="99900">Nissan Kicks SV 2022 - R$ 99.900</option>
+    <option value="89900">Hyundai Creta Action 2021 - R$ 89.900</option>
+    <option value="54900">Renault Kwid Zen 2023 - R$ 54.900</option>
+    <option value="79900">Toyota Yaris XL 2022 - R$ 79.900</option>
+    <option value="75900">Honda Fit EX 2019 - R$ 75.900</option>
+    <option value="104900">Volkswagen T-Cross 200 TSI 2021 - R$ 104.900</option>
+    <option value="102900">Chevrolet Tracker LT 2021 - R$ 102.900</option>
+    <option value="89900">Fiat Pulse Drive 2022 - R$ 89.900</option>
+    <option value="71900">Peugeot 208 Active 2022 - R$ 71.900</option>
+    <option value="52900">Ford Ka SE 2020 - R$ 52.900</option>
+    <option value="82900">Citroën C4 Cactus 2020 - R$ 82.900</option>
+    <option value="89900">Mitsubishi ASX 2019 - R$ 89.900</option>
+    <option value="129900">BMW 320i 2018 - R$ 129.900</option>
+    <option value="299900">Porsche Macan 3.6 V6 2017 - R$ 299.900</option>
+</select>
+
             </div>
 
             <div class="col-md-3">
@@ -172,49 +192,55 @@ footer{
 
 <script>
 
-function simular(){
 
-    let preco = 89900;
+function simular() {
 
-    const carro =
-    document.getElementById("carro").value;
+    const preco = Number(
+        document.getElementById("carro").value
+    );
 
-    if(carro.includes("Corolla")){
-        preco = 98900;
+    const entrada = Number(
+        document.getElementById("entrada").value
+    );
+
+    const parcelas = Number(
+        document.getElementById("parcelas").value
+    );
+
+    if (!Number.isFinite(entrada) ||
+        entrada < 0 ||
+        entrada >= preco) {
+        alert("Informe uma entrada válida, menor que o valor do veículo.");
+        return;
     }
 
-    if(carro.includes("HB20")){
-        preco = 67900;
-    }
+    const financiado = preco - entrada;
 
-    const entrada =
-    Number(document.getElementById("entrada").value);
+    const parcela = financiado / parcelas;
 
-    const parcelas =
-    Number(document.getElementById("parcelas").value);
+    const formatarMoeda = valor =>
+        valor.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
 
-    const financiado =
-    preco - entrada;
-
-    const parcela =
-    financiado / parcelas;
-
-    document.getElementById("resultado").classList.remove("d-none");
+    document.getElementById("resultado")
+        .classList.remove("d-none");
 
     document.getElementById("valorCarro").innerHTML =
-    "<strong>Valor do veículo:</strong> R$ " +
-    preco.toLocaleString("pt-BR");
+        "<strong>Valor do veículo:</strong> " +
+        formatarMoeda(preco);
 
     document.getElementById("valorFinanciado").innerHTML =
-    "<strong>Valor financiado:</strong> R$ " +
-    financiado.toLocaleString("pt-BR");
+        "<strong>Valor financiado:</strong> " +
+        formatarMoeda(financiado);
 
     document.getElementById("valorParcela").innerHTML =
-    "<strong>Parcelas:</strong> " +
-    parcelas + "x de R$ " +
-    parcela.toFixed(2);
-
+        "<strong>Parcelas:</strong> " +
+        parcelas + "x de " +
+        formatarMoeda(parcela);
 }
+
 
 </script>
 
